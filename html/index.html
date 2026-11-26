@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VagrantMonitor - Tableau de Bord de Monitoring</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="server-info">
+                <h1 class="server-name">vagrant-ubuntu-server</h1>
+                <div class="server-details">
+                    <span class="ip-address">IP: 192.168.56.101</span>
+                    <span class="os-info">OS: Ubuntu 22.04 LTS</span>
+                </div>
+            </div>
+            <div class="status-section">
+                <div id="status-badge" class="status-badge online">En ligne</div>
+                <div class="uptime">
+                    <span class="uptime-label">Uptime:</span>
+                    <span id="uptime-counter" class="uptime-counter">00:00:00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Resource Gauges Section -->
+            <section class="resource-section">
+                <h2 class="section-title">Ressources Système</h2>
+                <div class="gauges-grid">
+                    <!-- CPU Card -->
+                    <div class="gauge-card">
+                        <h3 class="card-title">CPU</h3>
+                        <div class="gauge-container">
+                            <div class="progress-bar-container">
+                                <div id="cpu-bar" class="progress-bar"></div>
+                            </div>
+                            <div id="cpu-value" class="gauge-value">0%</div>
+                        </div>
+                    </div>
+
+                    <!-- RAM Card -->
+                    <div class="gauge-card">
+                        <h3 class="card-title">RAM</h3>
+                        <div class="gauge-container">
+                            <div class="progress-bar-container">
+                                <div id="ram-bar" class="progress-bar"></div>
+                            </div>
+                            <div id="ram-value" class="gauge-value">0.0 Go / 2.0 Go</div>
+                        </div>
+                    </div>
+
+                    <!-- Disk Card -->
+                    <div class="gauge-card">
+                        <h3 class="card-title">Disque</h3>
+                        <div class="gauge-container">
+                            <div class="progress-bar-container">
+                                <div id="disk-bar" class="progress-bar"></div>
+                            </div>
+                            <div id="disk-value" class="gauge-value">14.5 Go / 40 Go</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section class="services-section">
+                <h2 class="section-title">Services Système</h2>
+                <div class="services-list">
+                    <div class="service-item">
+                        <span class="service-name">nginx.service</span>
+                        <span id="nginx-status" class="service-status active">Actif</span>
+                        <button class="restart-btn" onclick="restartService('nginx')">Redémarrer</button>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">ssh.service</span>
+                        <span id="ssh-status" class="service-status active">Actif</span>
+                        <button class="restart-btn" onclick="restartService('ssh')">Redémarrer</button>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">docker.service</span>
+                        <span id="docker-status" class="service-status active">Actif</span>
+                        <button class="restart-btn" onclick="restartService('docker')">Redémarrer</button>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">ufw.service</span>
+                        <span id="ufw-status" class="service-status active">Actif</span>
+                        <button class="restart-btn" onclick="restartService('ufw')">Redémarrer</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Control Panel Section -->
+            <section class="control-section">
+                <h2 class="section-title">Panneau de Contrôle</h2>
+                <div class="control-buttons">
+                    <button id="spike-btn" class="control-btn spike-btn" onclick="simulateSpike()">
+                        Simuler un pic de charge
+                    </button>
+                    <button id="pause-btn" class="control-btn pause-btn" onclick="togglePause()">
+                        Pause
+                    </button>
+                </div>
+            </section>
+
+            <!-- Logs Console Section -->
+            <section class="logs-section">
+                <h2 class="section-title">Console de Logs</h2>
+                <div id="logs-console" class="logs-console">
+                    <div class="log-entry">[INFO] Système initialisé</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
